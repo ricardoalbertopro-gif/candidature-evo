@@ -127,9 +127,17 @@ blockquote span { color: #ffadb4; }
 .motivation-inner > p:not(.section-index) { max-width: 680px; margin: 35px auto 32px; color: rgba(255,255,255,.78); }
 .motivation-details { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; max-width: 900px; margin: 45px auto; border: 1px solid rgba(255,255,255,.22); background: rgba(255,255,255,.22); text-align: left; }
 .motivation-details article { padding: 30px; background: rgba(112,0,11,.38); }
+.motivation-details article:last-child { grid-column: 1 / -1; }
 .motivation-details h3 { margin: 0 0 14px; color: white; font-size: .8rem; letter-spacing: .15em; text-transform: uppercase; }
 .motivation-details p { margin: 0; color: rgba(255,255,255,.78); font-size: .88rem; line-height: 1.75; }
 .button-light { border-color: rgba(255,255,255,.5); background: white; color: var(--red); }
+
+.objective { position: relative; overflow: hidden; background: var(--paper); color: var(--ink); }
+.objective::after { content: '05'; position: absolute; right: -1vw; bottom: -12vw; color: rgba(17,18,22,.045); font-family: 'Montserrat', sans-serif; font-size: min(48vw, 620px); font-weight: 800; letter-spacing: -.1em; line-height: 1; }
+.objective-inner { position: relative; z-index: 1; max-width: 850px; }
+.objective h2 { max-width: 760px; margin: 0; font-size: clamp(2.3rem, 5vw, 4.4rem); line-height: 1.04; letter-spacing: -.055em; text-transform: uppercase; }
+.objective h2 span { color: transparent; -webkit-text-stroke: 1px rgba(17,18,22,.4); }
+.objective-inner > p:not(.section-index) { max-width: 700px; margin: 38px 0; color: #56565b; font-size: 1.1rem; line-height: 1.75; }
 
 footer { padding: 40px 0; background: #050507; }
 .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 30px; color: #626369; font-size: .72rem; letter-spacing: .07em; text-transform: uppercase; }
