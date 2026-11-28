@@ -38,8 +38,8 @@ let musicReady = false;
 
 window.onYouTubeIframeAPIReady = () => {
   musicPlayer = new YT.Player('music-player', {
-    height: '1',
-    width: '1',
+    height: '200',
+    width: '200',
     videoId: 'Z_5iAd7MKlw',
     playerVars: {
       autoplay: 0,
@@ -47,7 +47,9 @@ window.onYouTubeIframeAPIReady = () => {
       disablekb: 1,
       fs: 0,
       loop: 1,
+      origin: window.location.origin,
       playlist: 'Z_5iAd7MKlw',
+      playsinline: 1,
       rel: 0,
     },
     events: {
@@ -59,6 +61,10 @@ window.onYouTubeIframeAPIReady = () => {
         const isPlaying = event.data === YT.PlayerState.PLAYING;
         musicToggle.setAttribute('aria-pressed', String(isPlaying));
         musicToggle.textContent = isPlaying ? 'Couper la musique' : 'Activer la musique';
+      },
+      onError() {
+        musicToggle.textContent = 'Musique indisponible';
+        musicToggle.disabled = true;
       },
     },
   });
