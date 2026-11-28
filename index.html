@@ -13,6 +13,11 @@
   </head>
   <body>
     <a class="skip-link" href="#profil">Aller au contenu</a>
+    <aside class="music-controls" aria-label="Musique de fond">
+      <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false">Activer la musique</button>
+      <label class="music-volume" for="music-volume"><span>Volume</span><input id="music-volume" type="range" min="0" max="100" value="30" /></label>
+    </aside>
+    <div id="music-player" class="music-player" aria-hidden="true"></div>
     <header class="hero" id="accueil">
       <nav class="nav container" aria-label="Navigation principale">
         <a class="brand" href="#accueil" aria-label="Retour a l'accueil"><span class="brand-mark">E</span><span>EVO <em>// 1RE DIVISION</em></span></a>

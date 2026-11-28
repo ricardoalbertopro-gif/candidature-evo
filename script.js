@@ -30,3 +30,58 @@ document.querySelectorAll('.reveal').forEach((element, index) => {
   element.style.transitionDelay = `${Math.min(index % 4, 3) * 70}ms`;
   observer.observe(element);
 });
+
+const musicToggle = document.querySelector('#music-toggle');
+const musicVolume = document.querySelector('#music-volume');
+let musicPlayer;
+let musicReady = false;
+
+window.onYouTubeIframeAPIReady = () => {
+  musicPlayer = new YT.Player('music-player', {
+    height: '1',
+    width: '1',
+    videoId: 'Z_5iAd7MKlw',
+    playerVars: {
+      autoplay: 0,
+      controls: 0,
+      disablekb: 1,
+      fs: 0,
+      loop: 1,
+      playlist: 'Z_5iAd7MKlw',
+      rel: 0,
+    },
+    events: {
+      onReady(event) {
+        musicReady = true;
+        event.target.setVolume(Number(musicVolume.value));
+      },
+      onStateChange(event) {
+        const isPlaying = event.data === YT.PlayerState.PLAYING;
+        musicToggle.setAttribute('aria-pressed', String(isPlaying));
+        musicToggle.textContent = isPlaying ? 'Couper la musique' : 'Activer la musique';
+      },
+    },
+  });
+};
+
+musicToggle.addEventListener('click', () => {
+  if (!musicReady) {
+    musicToggle.textContent = 'Chargement…';
+    return;
+  }
+
+  if (musicPlayer.getPlayerState() === YT.PlayerState.PLAYING) {
+    musicPlayer.pauseVideo();
+  } else {
+    musicPlayer.playVideo();
+  }
+});
+
+musicVolume.addEventListener('input', () => {
+  if (musicReady) musicPlayer.setVolume(Number(musicVolume.value));
+});
+
+const youtubeApi = document.createElement('script');
+youtubeApi.src = 'https://www.youtube.com/iframe_api';
+youtubeApi.async = true;
+document.head.append(youtubeApi);
