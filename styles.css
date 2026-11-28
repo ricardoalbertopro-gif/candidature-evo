@@ -22,13 +22,6 @@ button { font: inherit; }
 .sr-only { position: absolute; width: 1px; height: 1px; clip: rect(0,0,0,0); overflow: hidden; }
 .skip-link { position: fixed; top: 10px; left: 10px; z-index: 100; transform: translateY(-150%); padding: 10px 16px; background: white; color: black; }
 .skip-link:focus { transform: translateY(0); }
-.music-player { position: fixed; top: -220px; left: -220px; width: 200px; height: 200px; overflow: hidden; opacity: 0; pointer-events: none; }
-.music-controls { position: fixed; z-index: 10; right: 24px; bottom: 24px; display: flex; align-items: center; gap: 14px; padding: 10px 12px; border: 1px solid rgba(255,255,255,.2); background: rgba(8,9,11,.86); backdrop-filter: blur(12px); box-shadow: 0 12px 35px rgba(0,0,0,.25); }
-.music-toggle { min-height: 34px; border: 1px solid var(--red); padding: 0 12px; background: var(--red); color: white; cursor: pointer; font-size: .65rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; transition: background .2s, border-color .2s; }
-.music-toggle:hover, .music-toggle:focus-visible { border-color: var(--red-bright); background: var(--red-bright); }
-.music-toggle[aria-pressed="true"] { border-color: rgba(255,255,255,.3); background: transparent; }
-.music-volume { display: flex; align-items: center; gap: 9px; color: #bdbdc1; font-size: .62rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
-.music-volume input { width: 78px; accent-color: var(--red-bright); cursor: pointer; }
 
 .hero { min-height: 100svh; position: relative; display: grid; align-items: center; overflow: hidden; background: linear-gradient(90deg, rgba(4,6,9,.96) 0%, rgba(5,7,10,.80) 48%, rgba(5,7,10,.18) 100%), url('assets/evo-hero.png') center/cover no-repeat; }
 .hero::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, rgba(0,0,0,.18), transparent 55%, var(--black)); }
@@ -182,8 +175,6 @@ footer { padding: 40px 0; background: #050507; }
   .hero-content { width: auto; min-width: 0; margin-inline: 15px; }
   h1 { font-size: clamp(2.55rem, 12vw, 4.5rem); overflow-wrap: anywhere; }
   .hero-intro { width: 100%; max-width: 100%; font-size: .95rem; overflow-wrap: anywhere; }
-  .music-controls { right: 12px; bottom: 12px; gap: 10px; }
-  .music-volume span { display: none; }
   .hero-actions { align-items: stretch; flex-direction: column; width: min(100%, 340px); }
   .hero-status, .scroll-cue { display: none; }
   .section { padding: 90px 0; }
